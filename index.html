@@ -1,266 +1,297 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>NEXORA AI — Intelligence Without Limits</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
-    body { background: #0a0c10; color: #f1f5f9; height: 100vh; overflow: hidden; }
-    .auth-screen { position: fixed; inset: 0; background: #0a0c10; display: flex; align-items: center; justify-content: center; z-index: 100; }
-    .auth-box { background: #131722; border: 1px solid #232a3d; padding: 36px; border-radius: 16px; text-align: center; width: 390px; }
-    .google-btn { background: #ffffff; color: #0f172a; font-weight: bold; padding: 12px; border-radius: 10px; border: none; width: 100%; cursor: pointer; font-size: 15px; margin-top: 20px; }
-    .google-btn:hover { background: #e2e8f0; }
-    .app { display: none; height: 100vh; }
-    .sidebar { width: 280px; background: #11151f; border-right: 1px solid #202638; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
-    .card { background: #181d2b; padding: 12px; border-radius: 10px; border: 1px solid #262f45; font-size: 13px; }
-    .uid-box { background: #0a0c10; padding: 8px; border-radius: 6px; font-family: monospace; font-size: 11px; color: #38bdf8; word-break: break-all; margin-top: 6px; border: 1px dashed #2e3852; }
-    .progress-bar { height: 6px; background: #0a0c10; border-radius: 4px; margin-top: 6px; overflow: hidden; }
-    .progress-fill { height: 100%; background: #f97316; width: 15%; }
-    select, input, button { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #2a334a; background: #0a0c10; color: #fff; margin-top: 6px; font-size: 13px; }
-    .btn-orange { background: #ea580c; border: none; font-weight: bold; cursor: pointer; }
-    .btn-orange:hover { background: #c2410c; }
-    .btn-green { background: #059669; border: none; font-weight: bold; cursor: pointer; }
-    .main { flex: 1; display: flex; flex-direction: column; position: relative; }
-    .topbar { padding: 14px 20px; background: #11151f; border-bottom: 1px solid #202638; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
-    .chat-box { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
-    .msg { max-width: 75%; padding: 12px 16px; border-radius: 12px; font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
-    .user-msg { background: #ea580c; align-self: flex-end; }
-    .ai-msg { background: #1b2030; align-self: flex-start; border: 1px solid #293147; }
-    .input-area { padding: 15px 20px; background: #11151f; border-top: 1px solid #202638; display: flex; gap: 10px; }
-    .input-area input { margin-top: 0; flex: 1; }
-    .input-area button { margin-top: 0; width: 100px; }
-    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; z-index: 80; }
-    .modal-box { background: #141926; border: 1px solid #2b344d; padding: 25px; border-radius: 14px; width: 430px; }
-    .sleep-overlay { position: absolute; inset: 0; background: rgba(10,12,16,0.97); display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; z-index: 90; padding: 20px; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NEXORA AI — Intelligence Without Limits</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+body { background: #0a0c10; color: #f1f5f9; height: 100vh; overflow: hidden; }
+.auth-screen { position: fixed; inset: 0; background: #0a0c10; display: flex; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+.auth-box { background: #131722; border: 1px solid #232a3d; padding: 36px; border-radius: 16px; text-align: center; width: 390px; max-width: 100%; }
+.google-btn { background: #fff; color: #0f172a; font-weight: bold; padding: 12px; border-radius: 10px; border: none; width: 100%; cursor: pointer; font-size: 15px; margin-top: 20px; }
+.google-btn:hover { background: #e2e8f0; }
+.app { display: none; height: 100vh; }
+.sidebar { width: 280px; background: #11151f; border-right: 1px solid #202638; padding: 18px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; }
+.card { background: #181d2b; padding: 12px; border-radius: 10px; border: 1px solid #262f45; font-size: 13px; }
+.uid-box { background: #0a0c10; padding: 8px; border-radius: 6px; font-family: monospace; font-size: 11px; color: #38bdf8; word-break: break-all; margin-top: 6px; border: 1px dashed #2e3852; }
+.progress-bar { height: 6px; background: #0a0c10; border-radius: 4px; margin-top: 6px; overflow: hidden; }
+.progress-fill { height: 100%; background: #f97316; width: 15%; }
+select, input, button { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #2a334a; background: #0a0c10; color: #fff; margin-top: 6px; font-size: 13px; }
+.google-btn { background: #fff; color: #0f172a; margin-top: 20px; }
+.btn-orange { background: #ea580c; border: none; font-weight: bold; cursor: pointer; }
+.btn-orange:hover { background: #c2410c; }
+.btn-green { background: #059669; border: none; font-weight: bold; cursor: pointer; }
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; }
+.topbar { padding: 14px 20px; background: #11151f; border-bottom: 1px solid #202638; display: flex; justify-content: space-between; font-size: 13px; }
+.chat-box { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+.msg { max-width: 75%; padding: 12px 16px; border-radius: 12px; font-size: 14px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.user-msg { background: #ea580c; align-self: flex-end; }
+.ai-msg { background: #1b2030; align-self: flex-start; border: 1px solid #293147; }
+.input-area { padding: 15px 20px; background: #11151f; border-top: 1px solid #202638; display: flex; gap: 10px; }
+.input-area input { margin-top: 0; flex: 1; }
+.input-area button { margin-top: 0; width: 100px; }
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; z-index: 80; padding: 16px; }
+.modal-box { background: #141926; border: 1px solid #2b344d; padding: 25px; border-radius: 14px; width: 430px; max-width: 100%; }
+.sleep-overlay { position: absolute; inset: 0; background: rgba(10,12,16,0.97); display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; z-index: 90; padding: 20px; }
+@media (max-width: 700px) {
+  .app { flex-direction: column; }
+  .sidebar { width: 100%; max-height: 35vh; }
+  .main { min-height: 0; }
+}
+</style>
 </head>
 <body>
 
-  <div class="auth-screen" id="authScreen">
-    <div class="auth-box">
-      <h2 style="color:#f97316; letter-spacing:1px;">◼ NEXORA AI</h2>
-      <p style="color:#94a3b8; font-size:14px; margin-top:8px;">Intelligence Without Limits. Smart GPU routing with a strict 5GB user storage cap.</p>
-      <button class="google-btn" id="googleLoginBtn">🔵 Continue with Google</button>
+<div class="auth-screen" id="authScreen">
+  <div class="auth-box">
+    <h2 style="color:#f97316; letter-spacing:1px;">◼ NEXORA AI</h2>
+    <p style="color:#94a3b8; font-size:14px; margin-top:8px;">Intelligence Without Limits. Smart GPU routing with a strict 5GB user storage cap.</p>
+    <button class="google-btn" id="googleLoginBtn">🔵 Continue with Google</button>
+  </div>
+</div>
+
+<div class="modal" id="connectModal">
+  <div class="modal-box">
+    <h3 id="modalTitle" style="color:#f97316;"></h3>
+    <p id="modalDesc" style="color:#94a3b8; font-size:13px; margin-top:8px;"></p>
+    <button class="btn-green" style="margin-top:14px;" id="copyWorkerBtn">📋 Copy Auto-Connect Script (With My ID)</button>
+    <div id="waitingStatus" style="margin-top:12px; font-size:12px; color:#38bdf8;"></div>
+    <button style="margin-top:10px; background:#1e293b;" id="closeModalBtn">Close</button>
+  </div>
+</div>
+
+<div class="app" id="mainApp">
+  <div class="sidebar">
+    <div style="font-size:20px; font-weight:bold; color:#f97316;">◼ NEXORA</div>
+    <div class="card">
+      <b>🧠 Active Model (5GB Cap)</b>
+      <select id="modelSelect">
+        <option value="qwen2.5-coder:7b" data-gb="4.7">Qwen 2.5 Coder 7B (4.7 GB)</option>
+        <option value="llama3.2:3b" data-gb="2.0">Llama 3.2 3B (2.0 GB - Ultra Fast)</option>
+      </select>
+    </div>
+    <div class="card">
+      <div><b>⚡ Compute Engine:</b> <span id="gpuLabel" style="color:#34d399;">Waiting...</span></div>
+      <div style="margin-top:5px; color:#94a3b8;">Quota Left: <span id="timerLabel">120:00</span> mins</div>
+      <button class="btn-orange" style="margin-top:10px;" id="openConnectBtn">🔌 Connect Kaggle / Colab</button>
+    </div>
+    <div class="card">
+      <div style="display:flex; justify-content:space-between;"><b>💾 Model Size</b><span id="storageLabel">0 / 5.0 GB</span></div>
+      <div class="progress-bar"><div class="progress-fill" id="storageBar" style="width:0"></div></div>
+    </div>
+    <div class="card">
+      <b>🔑 Your Auto-Sync ID</b>
+      <div class="uid-box" id="userIdDisplay">Loading...</div>
     </div>
   </div>
 
-  <div class="modal" id="connectModal">
-    <div class="modal-box">
-      <h3 id="modalTitle" style="color:#f97316;">🟢 Connect Kaggle GPU (2 Hours Free)</h3>
-      <p id="modalDesc" style="color:#94a3b8; font-size:13px; margin-top:8px;">
-        Neeche button se script copy kar ke apne Kaggle mein run karein (Max 5GB use hoga). Tunnel link khud-ba-khud tumhare account se jud jayega!
-      </p>
-      <button class="btn-green" style="margin-top:14px;" id="copyWorkerBtn">📋 Copy Auto-Connect Script (With My ID)</button>
-      <div id="waitingStatus" style="margin-top:12px; font-size:12px; color:#38bdf8;">⏳ Waiting for tunnel signal...</div>
-      <button style="margin-top:10px; background:#1e293b;" onclick="document.getElementById('connectModal').style.display='none'">Close</button>
+  <div class="main">
+    <div class="sleep-overlay" id="sleepOverlay">
+      <h2 style="color:#f97316;">🌙 Night Maintenance (12:00 AM – 4:00 AM)</h2>
+      <p style="color:#94a3b8; margin-top:8px; max-width:420px;">Tumhare local time ke mutabiq abhi servers rest mode mein hain. Subah 4:00 AM par dubara aana!</p>
+    </div>
+    <div class="topbar">
+      <span id="userProfile">👤 User</span>
+      <span id="localTimeDisplay" style="color:#94a3b8;"></span>
+    </div>
+    <div class="chat-box" id="chatBox">
+      <div class="msg ai-msg">Welcome to NEXORA! Pehle Kaggle GPU connect karo, notebook run hote hi link yahan aa jayega.</div>
+    </div>
+    <div class="input-area">
+      <input type="text" id="userInput" placeholder="Ask anything or write code..." />
+      <button class="btn-orange" id="sendBtn">Send 🚀</button>
     </div>
   </div>
+</div>
 
-  <div class="app" id="mainApp">
-    <div class="sidebar">
-      <div style="font-size:20px; font-weight:bold; color:#f97316;">◼ NEXORA</div>
-      <div class="card">
-        <b>🧠 Active Model (5GB Cap)</b>
-        <select id="modelSelect">
-          <option value="qwen2.5-coder:7b">Qwen 2.5 Coder 7B (4.7 GB)</option>
-          <option value="llama3.2:3b">Llama 3.2 3B (2.0 GB - Ultra Fast)</option>
-        </select>
-      </div>
-      <div class="card">
-        <div><b>⚡ Compute Engine:</b> <span id="gpuLabel" style="color:#34d399;">Waiting...</span></div>
-        <div style="margin-top:5px; color:#94a3b8;">Quota Left: <span id="timerLabel">120:00</span> mins</div>
-        <button class="btn-orange" style="margin-top:10px;" id="openConnectBtn">🔌 Connect Kaggle / Colab</button>
-      </div>
-      <div class="card">
-        <div style="display:flex; justify-content:space-between;">
-          <b>💾 Storage Cap</b>
-          <span id="storageLabel">0.5 / 5.0 GB</span>
-        </div>
-        <div class="progress-bar"><div class="progress-fill" id="storageBar"></div></div>
-        <div style="font-size:11px; color:#64748b; margin-top:5px;">Baqi 10GB+ storage ko bilkul touch nahi kiya jayega.</div>
-      </div>
-      <div class="card">
-        <b>🔑 Your Auto-Sync ID</b>
-        <div class="uid-box" id="userIdDisplay">Loading...</div>
-      </div>
-    </div>
+<script type="module">
+const base = "https://www.gstatic.com/firebasejs/11.0.2/";
+const { initializeApp } = await import(base + "firebase-app.js");
+const { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged } = await import(base + "firebase-auth.js");
+const { getDatabase, ref, onValue } = await import(base + "firebase-database.js");
 
-    <div class="main">
-      <div class="sleep-overlay" id="sleepOverlay">
-        <h2 style="color:#f97316;">🌙 Night Maintenance (12:00 AM – 4:00 AM)</h2>
-        <p style="color:#94a3b8; margin-top:8px; max-width:420px;">Tumhare local country time ke mutabiq abhi servers rest mode mein hain. Subah 4:00 AM par dubara aana!</p>
-      </div>
-      <div class="topbar">
-        <span id="userProfile">👤 User</span>
-        <span id="localTimeDisplay" style="color:#94a3b8;"></span>
-      </div>
-      <div class="chat-box" id="chatBox">
-        <div class="msg ai-msg">Welcome to NEXORA! Apna pehla message likho ya Kaggle GPU connect karo—jaise hi notebook run hogi, link automatically yahan connect ho jayega!</div>
-      </div>
-      <div class="input-area">
-        <input type="text" id="userInput" placeholder="Ask anything or write code..." />
-        <button class="btn-orange" id="sendBtn">Send 🚀</button>
-      </div>
-    </div>
-  </div>
-
-  <script type="module">
-    const ver = "11.0.2";
-    const base = "https://gstatic.com" + "/firebasejs/" + ver + "/";
-    const { initializeApp } = await import(base + "firebase-app.js");
-    const { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged } = await import(base + "firebase-auth.js");
-    const { getDatabase, ref, onValue } = await import(base + "firebase-database.js");
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyDxHOg0REcCL611El5W21aaEcyRGsvJJC0",
-      authDomain: "nexora-d4186" + ".firebaseapp.com",
-      databaseURL: "https://nexora-d4186-default-rtdb.asia-southeast1" + ".firebasedatabase.app",
-      projectId: "nexora-d4186",
-      storageBucket: "nexora-d4186" + ".firebasestorage.app",
-      messagingSenderId: "500184328895",
-      appId: "1:500184328895:web:13b12592a399d7fb83740a"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getDatabase(app);
-    const provider = new GoogleAuthProvider();
-
-    let currentUser = null;
-    let stage = "kaggle";
-    let activeTunnelUrl = "";
-    let secondsLeft = 120 * 60;
-    let chatHistory = [];
-
-    document.getElementById("googleLoginBtn").onclick = () => {
-      signInWithPopup(auth, provider).catch(err => alert("Login Error: " + err.message + "\n(Firebase Authentication -> Settings -> Authorized domains mein nextgen67677-lab.github.io add karein)"));
-    };
-
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        currentUser = user;
-        document.getElementById("authScreen").style.display = "none";
-        document.getElementById("mainApp").style.display = "flex";
-        document.getElementById("userProfile").innerText = "👤 " + user.displayName;
-        document.getElementById("userIdDisplay").innerText = user.uid;
-
-        const userNodeRef = ref(db, "users/" + user.uid);
-        onValue(userNodeRef, (snapshot) => {
-          const data = snapshot.val();
-          if (data) {
-            if (stage === "kaggle" && data.kaggle_url) {
-              activeTunnelUrl = data.kaggle_url;
-              document.getElementById("gpuLabel").innerText = "Kaggle GPU (Auto-Connected)";
-              document.getElementById("storageLabel").innerText = "4.7 / 5.0 GB";
-              document.getElementById("storageBar").style.width = "94%";
-              document.getElementById("connectModal").style.display = "none";
-            } else if (stage === "colab" && data.colab_url) {
-              activeTunnelUrl = data.colab_url;
-              document.getElementById("gpuLabel").innerText = "Colab GPU (Auto-Switched)";
-              document.getElementById("connectModal").style.display = "none";
-            }
-          }
-        });
-        openConnectModal("kaggle");
-      }
-    });
-
-    function openConnectModal(type) {
-      stage = type;
-      const modal = document.getElementById("connectModal");
-      if (type === "kaggle") {
-        document.getElementById("modalTitle").innerText = "🟢 Step 1: Connect Kaggle GPU (2 Hours)";
-Use code with caution.
-document.getElementById("modalDesc").innerText = "Neeche button se script copy kar ke apne Kaggle mein run karein (Max 5GB use hoga). Link khud connect ho jayega!";
-document.getElementById("waitingStatus").innerText = "⏳ Waiting for Kaggle tunnel signal...";
-} else {
-document.getElementById("modalTitle").innerText = "🟡 Kaggle Limit Reached! Connect Colab (4 Hours)";
-document.getElementById("modalDesc").innerText = "Kaggle ke 2 ghante poore ho gaye. Ab Google Colab mein script run karein—tumhari purani chat wahin se chalegi!";
-document.getElementById("waitingStatus").innerText = "⏳ Waiting for Google Colab tunnel signal...";
-}
-modal.style.display = "flex";
-}
-document.getElementById("openConnectBtn").onclick = () => openConnectModal(stage);
-document.getElementById("copyWorkerBtn").onclick = () => {
-if (!currentUser) return;
-const workerCode = [
-"import os, subprocess, time, re, requests",
-USER_ID = "${currentUser.uid}",
-PLATFORM = "${stage}",
-DB_URL = "https://nexora-d4186-default-rtdb.asia-southeast1" + ".firebasedatabase.app/users/" + USER_ID + ".json",
-'url = "https://ollama.com" + "/install.sh"',
-'os.system(f"curl -fsSL {url} -o install.sh && sh install.sh")',
-'cf = "https://github.com" + "/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64"',
-'os.system(f"wget -q {cf} -O cloudflared && chmod +x cloudflared")',
-'os.environ["OLLAMA_ORIGINS"] = "*"',
-'subprocess.Popen(["ollama", "serve"])',
-'time.sleep(5)',
-'os.system("ollama pull qwen2.5-coder:7b")',
-'tunnel = subprocess.Popen(["./cloudflared", "tunnel", "--url", "http://localhost:11434"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)',
-'for line in tunnel.stdout:',
-'    m = re.search(r"https://[a-zA-Z0-9-]+\.trycloudflare\.com", line)',
-'    if m:',
-'        live_url = m.group(0)',
-'        requests.patch(DB_URL, json={PLATFORM + "_url": live_url})',
-'        print("\n✅ AUTO-CONNECTED TO NEXORA!\n👉", live_url)',
-'        break',
-'while True: time.sleep(60)'
-].join("\n");
-navigator.clipboard.writeText(workerCode);
-alert("Auto-Connect Script copy ho gayi! Ab isay Kaggle/Colab mein paste kar ke chalayein!");
-};
-setInterval(() => {
-const now = new Date();
-document.getElementById("localTimeDisplay").innerText = "Local Time: " + now.toLocaleTimeString();
-const hr = now.getHours();
-document.getElementById("sleepOverlay").style.display = (hr >= 0 && hr < 4) ? "flex" : "none";
-if (activeTunnelUrl && secondsLeft > 0) {
-secondsLeft--;
-const m = Math.floor(secondsLeft / 60);
-const s = String(secondsLeft % 60).padStart(2, "0");
-document.getElementById("timerLabel").innerText = ${m}:${s};
-if (secondsLeft === 0 && stage === "kaggle") {
-activeTunnelUrl = "";
-secondsLeft = 240 * 60;
-openConnectModal("colab");
-}
-}
-}, 1000);
-async function sendChat() {
-if (!activeTunnelUrl) return openConnectModal(stage);
-const input = document.getElementById("userInput");
-const text = input.value.trim();
-if (!text) return;
-addBubble(text, "user-msg");
-input.value = "";
-chatHistory.push({ role: "user", content: text });
-const botDiv = addBubble("Thinking...", "ai-msg");
-try {
-const res = await fetch(activeTunnelUrl + "/api/chat", {
-method: "POST",
-headers: { "Content-Type": "application/json" },
-body: JSON.stringify({
-model: document.getElementById("modelSelect").value,
-messages: chatHistory,
-stream: false
-})
+const DB = "https://nexora-d4186-default-rtdb.asia-southeast1.firebasedatabase.app";
+const app = initializeApp({
+  apiKey: "AIzaSyDxHOg0REcCL611El5W21aaEcyRGsvJJC0",
+  authDomain: "nexora-d4186.firebaseapp.com",
+  databaseURL: DB,
+  projectId: "nexora-d4186",
+  storageBucket: "nexora-d4186.firebasestorage.app",
+  messagingSenderId: "500184328895",
+  appId: "1:500184328895:web:13b12592a399d7fb83740a"
 });
-const data = await res.json();
-botDiv.innerText = data.message.content;
-chatHistory.push({ role: "assistant", content: data.message.content });
-} catch (e) {
-botDiv.innerText = "Server disconnect ho gaya. Naya node connect karein.";
+const auth = getAuth(app);
+const db = getDatabase(app);
+const $ = (id) => document.getElementById(id);
+
+let currentUser = null, stage = "kaggle", tunnelUrl = "", userData = {}, busy = false;
+let secondsLeft = 120 * 60;
+const chatHistory = [];
+const deadUrls = new Set();
+
+$("googleLoginBtn").onclick = () =>
+  signInWithPopup(auth, new GoogleAuthProvider()).catch(err =>
+    alert("Login Error: " + err.message + "\n(Firebase Authentication > Settings > Authorized domains check karein)"));
+
+onAuthStateChanged(auth, (user) => {
+  if (!user) return;
+  currentUser = user;
+  $("authScreen").style.display = "none";
+  $("mainApp").style.display = "flex";
+  $("userProfile").innerText = "👤 " + user.displayName;
+  $("userIdDisplay").innerText = user.uid;
+  openConnectModal("kaggle");
+  onValue(ref(db, "users/" + user.uid), (snap) => {
+    userData = snap.val() || {};
+    connect();
+  }, (err) => { $("waitingStatus").innerText = "❌ Database error: " + err.message; });
+});
+
+function connect() {
+  const url = userData[stage + "_url"];
+  if (!url || deadUrls.has(url)) return;
+  tunnelUrl = url;
+  $("gpuLabel").innerText = (stage === "kaggle" ? "Kaggle" : "Colab") + " GPU (Connected)";
+  $("connectModal").style.display = "none";
+  showSize();
 }
+
+function showSize() {
+  const gb = $("modelSelect").selectedOptions[0].dataset.gb;
+  $("storageLabel").innerText = gb + " / 5.0 GB";
+  $("storageBar").style.width = (gb / 5 * 100) + "%";
 }
-document.getElementById("sendBtn").onclick = sendChat;
-document.getElementById("userInput").onkeypress = (e) => { if (e.key === "Enter") sendChat(); };
+$("modelSelect").onchange = showSize;
+
+function openConnectModal(type) {
+  stage = type;
+  const k = type === "kaggle";
+  $("modalTitle").innerText = k ? "🟢 Step 1: Connect Kaggle GPU (2 Hours)" : "🟡 Connect Colab (4 Hours)";
+  $("modalDesc").innerText = k
+    ? "Script copy karke Kaggle mein run karein. Settings mein GPU aur Internet dono ON rakhein."
+    : "Kaggle session khatam. Ab Colab mein GPU runtime select karke script run karein.";
+  $("waitingStatus").innerText = "⏳ Waiting for tunnel signal...";
+  $("connectModal").style.display = "flex";
+}
+$("openConnectBtn").onclick = () => openConnectModal(stage);
+$("closeModalBtn").onclick = () => { $("connectModal").style.display = "none"; };
+
+$("copyWorkerBtn").onclick = async () => {
+  if (!currentUser) return;
+  const code = String.raw`import os, subprocess, time, re, requests
+
+USER_ID = "${currentUser.uid}"
+PLATFORM = "${stage}"
+MODEL = "${$("modelSelect").value}"
+DB_URL = "${DB}/users/" + USER_ID + ".json"
+
+os.system("apt-get update -qq && apt-get install -y -qq zstd")
+os.system("curl -fsSL https://ollama.com/install.sh | sh")
+os.system("wget -q https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 -O cloudflared && chmod +x cloudflared")
+
+os.environ["OLLAMA_ORIGINS"] = "*"
+subprocess.Popen(["ollama", "serve"])
+time.sleep(5)
+os.system("ollama pull " + MODEL)
+
+tunnel = subprocess.Popen(
+    ["./cloudflared", "tunnel", "--url", "http://localhost:11434", "--http-host-header", "localhost:11434"],
+    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+
+connected = False
+for line in tunnel.stdout:
+    m = re.search(r"https://[a-zA-Z0-9-]+\.trycloudflare\.com", line)
+    if m and not connected:
+        connected = True
+        url = m.group(0)
+        r = requests.patch(DB_URL, json={PLATFORM + "_url": url})
+        if r.ok:
+            print("\nAUTO-CONNECTED TO NEXORA:", url)
+        else:
+            print("\nFirebase write failed:", r.status_code, r.text)
+`;
+  try {
+    await navigator.clipboard.writeText(code);
+    alert("Script copy ho gayi! Notebook mein paste karke chalayein.");
+  } catch (e) {
+    alert("Copy nahi ho saka: " + e.message);
+  }
+};
+
+function tick() {
+  const now = new Date();
+  $("localTimeDisplay").innerText = "Local Time: " + now.toLocaleTimeString();
+  $("sleepOverlay").style.display = now.getHours() < 4 ? "flex" : "none";
+  if (!tunnelUrl) return;
+  secondsLeft--;
+  $("timerLabel").innerText = Math.floor(secondsLeft / 60) + ":" + String(secondsLeft % 60).padStart(2, "0");
+  if (secondsLeft <= 0) {
+    deadUrls.add(tunnelUrl);
+    tunnelUrl = "";
+    const next = stage === "kaggle" ? "colab" : "kaggle";
+    secondsLeft = (next === "colab" ? 240 : 120) * 60;
+    $("gpuLabel").innerText = "Waiting...";
+    openConnectModal(next);
+  }
+}
+setInterval(tick, 1000);
+tick();
+
 function addBubble(text, cls) {
-const d = document.createElement("div");
-d.className = "msg " + cls;
-d.innerText = text;
-const box = document.getElementById("chatBox");
-box.appendChild(d);
-box.scrollTop = box.scrollHeight;
-return d;
+  const d = document.createElement("div");
+  d.className = "msg " + cls;
+  d.innerText = text;
+  $("chatBox").appendChild(d);
+  $("chatBox").scrollTop = $("chatBox").scrollHeight;
+  return d;
 }
+
+async function sendChat() {
+  if (busy) return;
+  if (!tunnelUrl) return openConnectModal(stage);
+  const text = $("userInput").value.trim();
+  if (!text) return;
+  busy = true;
+  addBubble(text, "user-msg");
+  $("userInput").value = "";
+  chatHistory.push({ role: "user", content: text });
+  const bot = addBubble("Thinking...", "ai-msg");
+  let answer = "";
+  try {
+    const res = await fetch(tunnelUrl + "/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ model: $("modelSelect").value, messages: chatHistory, stream: true })
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status + " " + await res.text());
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split("\n");
+      buffer = lines.pop();
+      for (const line of lines) {
+        if (!line.trim()) continue;
+        const data = JSON.parse(line);
+        if (data.error) throw new Error(data.error);
+        answer += data.message?.content || "";
+        bot.innerText = answer;
+        $("chatBox").scrollTop = $("chatBox").scrollHeight;
+      }
+    }
+    chatHistory.push({ role: "assistant", content: answer });
+  } catch (e) {
+    chatHistory.pop();
+    bot.innerText = "Error: " + e.message + "\nAgar server band hai to script dobara chalayein.";
+  }
+  busy = false;
+}
+$("sendBtn").onclick = sendChat;
+$("userInput").onkeydown = (e) => { if (e.key === "Enter") sendChat(); };
+</script>
+</body>
+</html>
